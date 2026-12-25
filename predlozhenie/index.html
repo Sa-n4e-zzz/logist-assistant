@@ -79,6 +79,6 @@ show(0);auto?play():stop()})();
 const msg=()=>{const a=R.filter(r=>r[2]);$('#ms').textContent=a.length?'Подскажите, пожалуйста:\n'+a.map((r,i)=>i+1+'. '+r[1]).join('\n')+'\nВернусь с ценой до 10:30.':'Спасибо, всё есть.\nВернусь с ценой до 10:30.'};
 R.forEach(r=>{const b=document.createElement('button');b.className='sw';b.setAttribute('role','switch');b.setAttribute('aria-checked',r[2]);b.append(r[0],document.createElement('u'));b.onclick=()=>{r[2]=!r[2];b.setAttribute('aria-checked',r[2]);msg()};$('#sw').append(b)});msg();})();
 // открылась старая копия: берём свежую
-(()=>{const V='18';if(new URLSearchParams(location.search).get('v')===V)history.replaceState(null,'',location.pathname+location.hash);const f=()=>fetch('../v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():V).then(x=>{x=x.trim();if(/^\d+$/.test(x)&&x!==V&&new URLSearchParams(location.search).get('v')!==x)location.replace(location.pathname+'?v='+x+location.hash)}).catch(()=>{});f();document.addEventListener('visibilitychange',()=>document.hidden||f())})();
+(()=>{const V='19';if(new URLSearchParams(location.search).get('v')===V)history.replaceState(null,'',location.pathname+location.hash);const f=()=>fetch('../v.txt',{cache:'no-store'}).then(r=>r.ok?r.text():V).then(x=>{x=x.trim();if(/^\d+$/.test(x)&&x!==V&&new URLSearchParams(location.search).get('v')!==x)location.replace(location.pathname+'?v='+x+location.hash)}).catch(()=>{});f();document.addEventListener('visibilitychange',()=>document.hidden||f())})();
 
 </script></body></html>
